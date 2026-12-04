@@ -6,7 +6,7 @@ authors = [
     { "name" = "Paul Paliychuk", "email" = "paul@getzep.com" },
 ]
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.115.0",
     "graphiti-core>=0.28.2",
@@ -33,6 +33,12 @@ dev = [
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[tool.uv]
+# fastapi 0.163.2 calls opentelemetry's get_logger(name, version, provider, ...) positionally, and
+# opentelemetry-api 1.46.0 made version keyword-only, so with it every request fails with a
+# TypeError. Lift this with a fastapi that calls it by keyword.
+constraint-dependencies = ["opentelemetry-api<1.46"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["graph_service"]
@@ -70,5 +76,5 @@ docstring-code-format = true
 
 [tool.pyright]
 include = ["."]
-pythonVersion = "3.10"
+pythonVersion = "3.11"
 typeCheckingMode = "standard"

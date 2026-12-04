@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 from fastapi import APIRouter, status
 from graphiti_core.search.search_config_recipes import (  # type: ignore
@@ -60,7 +60,7 @@ def _changed_within(days: int | None) -> list[list[DateFilter]] | None:
     """
     if days is None:
         return None
-    cutoff = datetime.now(timezone.utc) - timedelta(days=days)
+    cutoff = datetime.now(UTC) - timedelta(days=days)
     return [[DateFilter(date=cutoff, comparison_operator=ComparisonOperator.greater_than)]]
 
 
@@ -145,7 +145,7 @@ async def get_entity_edge(uuid: str, graphiti: ZepGraphitiDep):
 @router.get('/episodes/{group_id}', status_code=status.HTTP_200_OK)
 async def get_episodes(group_id: str, last_n: int, graphiti: ZepGraphitiDep):
     episodes = await graphiti.retrieve_episodes(
-        group_ids=[group_id], last_n=last_n, reference_time=datetime.now(timezone.utc)
+        group_ids=[group_id], last_n=last_n, reference_time=datetime.now(UTC)
     )
     return episodes
 
