@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 from pydantic import BaseModel, Field
@@ -61,7 +61,7 @@ class FactResult(BaseModel):
     score: float | None = None
 
     class Config:
-        json_encoders = {datetime: lambda v: v.astimezone(timezone.utc).isoformat()}
+        json_encoders = {datetime: lambda v: v.astimezone(UTC).isoformat()}
 
 
 class SearchResults(BaseModel):
@@ -93,7 +93,7 @@ class NodeResult(BaseModel):
     score: float | None = None
 
     class Config:
-        json_encoders = {datetime: lambda v: v.astimezone(timezone.utc).isoformat()}
+        json_encoders = {datetime: lambda v: v.astimezone(UTC).isoformat()}
 
 
 class NodeSearchResults(BaseModel):
