@@ -3,7 +3,7 @@ annotated-types==0.7.0
     # via
     #   -c root uv.lock (uv export)
     #   pydantic
-anyio==4.12.1
+anyio==4.14.2
     # via
     #   -c root uv.lock (uv export)
     #   httpx
