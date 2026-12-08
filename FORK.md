@@ -20,7 +20,7 @@ deployed into loop as the `graphiti` block of loop-stack.
 
 ## Syncing from upstream
 
-Keep the deletions: a modify/delete conflict on one of the files above resolves to "deleted". Keep
+Merge upstream into `develop` (the default branch); it reaches `main` with the next release pull request. Keep the deletions: a modify/delete conflict on one of the files above resolves to "deleted". Keep
 `ubuntu-latest` and the `pull_request` trigger. Re-read any new upstream workflow before it reaches
-`main`: a new one that runs on outsiders' events or asks for `id-token: write` gets deleted or
+`main` (in the release pull request): a new one that runs on outsiders' events or asks for `id-token: write` gets deleted or
 disabled here, a new `depot-` runner gets `ubuntu-latest`, and the FalkorDB pin follows loop's catalog when loop upgrades.
