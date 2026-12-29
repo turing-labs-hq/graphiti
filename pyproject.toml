@@ -50,7 +50,8 @@ dev = [
     "opensearch-py>=3.0.0",
     "langchain-aws>=0.2.29",
     "ipykernel>=6.29.5",
-    "jupyterlab>=4.2.4",
+    # soupsieve 4 has the security fixes and needs Python 3.11.5+; only jupyterlab brings it in.
+    "jupyterlab>=4.2.4; python_full_version >= '3.11.5'",
     "langgraph>=1.0.10",
     "langchain-anthropic>=0.2.4",
     "langsmith>=0.1.108",
