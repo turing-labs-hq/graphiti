@@ -5,6 +5,7 @@ name: Lint with Ruff
 # Turing's loop, so no workflow runs in the base context for a PR (see FORK.md). The job keeps
 # upstream's hardening: read-only permissions, no secrets, ruff never executes the code.
 on:
+  workflow_dispatch:
   push:
     branches: ["main"]
   pull_request:

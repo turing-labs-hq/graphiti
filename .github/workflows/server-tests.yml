@@ -8,6 +8,7 @@ name: Server Tests
 # secrets, so the suite skips itself there (the test module skips when
 # OPENAI_API_KEY is unset).
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths:

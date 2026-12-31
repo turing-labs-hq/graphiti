@@ -168,6 +168,7 @@ jobs:
 
   image:
     needs: test
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     # arm64 is built under QEMU, several times slower than the native amd64 build.
     timeout-minutes: 45
@@ -213,6 +214,7 @@ jobs:
 
   report:
     needs: image
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     environment: image-report
